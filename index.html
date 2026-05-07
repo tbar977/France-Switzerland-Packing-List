@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>France & Switzerland Family Packing List</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF7F2;
+    --warm-white: #FFFDF9;
+    --charcoal: #1C1C1E;
+    --slate: #4A4A52;
+    --muted: #8E8E99;
+    --border: #E8E4DC;
+    --france: #0055A4;
+    --france-light: #E8F0FA;
+    --swiss: #FF0000;
+    --swiss-light: #FFEAEA;
+    --baby: #7B6FA0;
+    --baby-light: #F0EDF8;
+    --male: #2C6E49;
+    --male-light: #E8F4EC;
+    --female: #B5572A;
+    --female-light: #FDF0EA;
+    --plane: #C8960C;
+    --plane-light: #FEF8E7;
+    --checked: #D1EFD9;
+    --shadow: 0 2px 16px rgba(0,0,0,0.07);
+    --shadow-hover: 0 6px 28px rgba(0,0,0,0.13);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    min-height: 100vh;
+    padding-bottom: 60px;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--charcoal);
+    color: white;
+    padding: 48px 32px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -40px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.03);
+  }
+  .header-flags {
+    font-size: 36px;
+    margin-bottom: 12px;
+    letter-spacing: 8px;
+  }
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(24px, 5vw, 40px);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+  }
+  .header-dates {
+    font-size: 14px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .header-subtitle {
+    margin-top: 6px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* PROGRESS BAR */
+  .progress-bar-wrapper {
+    background: var(--warm-white);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .progress-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--slate);
+    white-space: nowrap;
+    min-width: 100px;
+  }
+  .progress-track {
+    flex: 1;
+    height: 8px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--male), var(--baby));
+    border-radius: 4px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+  .progress-count {
+    font-size: 13px;
+    color: var(--muted);
+    white-space: nowrap;
+    min-width: 80px;
+    text-align: right;
+  }
+
+  /* TABS */
+  .tabs-wrapper {
+    padding: 24px 24px 0;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tab-btn {
+    padding: 10px 18px;
+    border-radius: 40px;
+    border: 2px solid transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: white;
+  }
+  .tab-btn.all { border-color: var(--charcoal); color: var(--charcoal); }
+  .tab-btn.all.active, .tab-btn.all:hover { background: var(--charcoal); color: white; }
+  .tab-btn.male { border-color: var(--male); color: var(--male); }
+  .tab-btn.male.active, .tab-btn.male:hover { background: var(--male); color: white; }
+  .tab-btn.female { border-color: var(--female); color: var(--female); }
+  .tab-btn.female.active, .tab-btn.female:hover { background: var(--female); color: white; }
+  .tab-btn.baby { border-color: var(--baby); color: var(--baby); }
+  .tab-btn.baby.active, .tab-btn.baby:hover { background: var(--baby); color: white; }
+  .tab-btn.plane { border-color: var(--plane); color: var(--plane); }
+  .tab-btn.plane.active, .tab-btn.plane:hover { background: var(--plane); color: white; }
+  .tab-btn .emoji { font-size: 16px; }
+
+  /* CONTENT */
+  .content {
+    max-width: 1000px;
+    margin: 24px auto 0;
+    padding: 0 24px;
+  }
+
+  /* TRIP CONTEXT BANNERS */
+  .trip-banner {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .trip-chip {
+    flex: 1;
+    border-radius: 12px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .trip-chip.france { background: var(--france-light); }
+  .trip-chip.swiss { background: var(--swiss-light); }
+  .trip-chip-flag { font-size: 24px; }
+  .trip-chip-info { }
+  .trip-chip-title { font-weight: 600; font-size: 14px; }
+  .trip-chip-dates { font-size: 12px; color: var(--muted); }
+
+  /* SECTION */
+  .section {
+    margin-bottom: 20px;
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.2s;
+  }
+  .section:hover { box-shadow: var(--shadow-hover); }
+
+  .section-header {
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    user-select: none;
+    border-bottom: 1px solid transparent;
+    transition: background 0.15s;
+  }
+  .section-header:hover { background: #FAFAFA; }
+  .section-header.open { border-bottom-color: var(--border); }
+
+  .section-header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-icon {
+    width: 38px; height: 38px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 600; }
+  .section-meta { font-size: 12px; color: var(--muted); margin-top: 1px; }
+
+  .section-header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-count {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: var(--border);
+    color: var(--slate);
+  }
+  .chevron {
+    width: 20px; height: 20px;
+    transition: transform 0.25s ease;
+    color: var(--muted);
+  }
+  .chevron.open { transform: rotate(180deg); }
+
+  /* ITEMS */
+  .section-body { display: none; }
+  .section-body.open { display: block; }
+
+  .item {
+    display: flex;
+    align-items: flex-start;
+    padding: 13px 22px;
+    border-bottom: 1px solid var(--border);
+    gap: 14px;
+    transition: background 0.15s;
+  }
+  .item:last-child { border-bottom: none; }
+  .item:hover { background: #FAFAFA; }
+  .item.checked { background: var(--checked); }
+  .item.checked .item-name { text-decoration: line-through; color: var(--muted); }
+
+  .item-checkbox {
+    width: 22px; height: 22px;
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+    margin-top: 1px;
+  }
+  .item-checkbox.checked {
+    background: var(--male);
+    border-color: var(--male);
+  }
+  .item-checkbox.checked::after {
+    content: '✓';
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .item-body { flex: 1; }
+  .item-name {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    transition: all 0.15s;
+  }
+  .item-note {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .item-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 5px;
+  }
+  .tag {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .tag.france { background: var(--france-light); color: var(--france); }
+  .tag.swiss { background: var(--swiss-light); color: #CC0000; }
+  .tag.both { background: #F0F0F0; color: var(--slate); }
+  .tag.essential { background: #FFF3CD; color: #856404; }
+
+  .amazon-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #E47911;
+    text-decoration: none;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: #FFF8F0;
+    border: 1px solid #F5D49A;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 0.15s;
+    margin-top: 1px;
+  }
+  .amazon-btn:hover { background: #FDECC8; }
+  .amazon-icon { font-size: 12px; }
+
+  /* OWNER BADGE */
+  .owner-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  .owner-badge.male { background: var(--male-light); color: var(--male); }
+  .owner-badge.female { background: var(--female-light); color: var(--female); }
+  .owner-badge.baby { background: var(--baby-light); color: var(--baby); }
+  .owner-badge.shared { background: #F0F0F0; color: var(--slate); }
+
+  /* PAGE VIEWS */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* PLANE SECTION SPECIAL */
+  .plane-intro {
+    background: linear-gradient(135deg, #FEF8E7, #FFF3CD);
+    border: 1px solid #F5D49A;
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .plane-intro-icon { font-size: 28px; }
+  .plane-intro-text h3 { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+  .plane-intro-text p { font-size: 13px; color: var(--slate); line-height: 1.5; }
+
+  /* RESET BUTTON */
+  .reset-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 auto 16px;
+    padding: 8px 18px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: var(--slate);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .reset-btn:hover { background: #F5F5F5; border-color: #ccc; }
+
+  /* SECTION COLOR THEMING */
+  .section[data-owner="male"] .section-icon { background: var(--male-light); }
+  .section[data-owner="female"] .section-icon { background: var(--female-light); }
+  .section[data-owner="baby"] .section-icon { background: var(--baby-light); }
+  .section[data-owner="shared"] .section-icon { background: #F0F0F0; }
+  .section[data-owner="plane"] .section-icon { background: var(--plane-light); }
+
+  .section[data-owner="male"] .section-header.open { border-bottom-color: #C8E6D0; }
+  .section[data-owner="female"] .section-header.open { border-bottom-color: #F5D9C8; }
+  .section[data-owner="baby"] .section-header.open { border-bottom-color: #DDD8EE; }
+  .section[data-owner="plane"] .section-header.open { border-bottom-color: #F5D49A; }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 30px 24px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  @media (max-width: 600px) {
+    .header { padding: 32px 20px 28px; }
+    .content, .tabs-wrapper { padding: 0 16px; }
+    .content { margin-top: 16px; }
+    .trip-banner { flex-direction: column; }
+    .tabs { gap: 6px; }
+    .tab-btn { padding: 8px 14px; font-size: 12px; }
+    .item { padding: 12px 16px; }
+    .section-header { padding: 15px 16px; }
+    .amazon-btn { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-flags">🇫🇷 ✈️ 🇨🇭</div>
+  <h1>Family Travel Packing List</h1>
+  <div class="header-dates">MAY 18 – 30, 2026</div>
+  <div class="header-subtitle">Male Adult · Female Adult · 4-Month-Old</div>
+</div>
+
+<div class="progress-bar-wrapper">
+  <div class="progress-label">📦 Packed: <span id="pct">0%</span></div>
+  <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+  <div class="progress-count" id="progress-count">0 / 0 items</div>
+</div>
+
+<div class="tabs-wrapper">
+  <div class="tabs">
+    <button class="tab-btn all active" onclick="showTab('all')"><span class="emoji">🗺️</span> All Items</button>
+    <button class="tab-btn male" onclick="showTab('male')"><span class="emoji">👔</span> Male Adult</button>
+    <button class="tab-btn female" onclick="showTab('female')"><span class="emoji">👗</span> Female Adult</button>
+    <button class="tab-btn baby" onclick="showTab('baby')"><span class="emoji">🍼</span> Baby (4mo)</button>
+    <button class="tab-btn plane" onclick="showTab('plane')"><span class="emoji">✈️</span> Carry-On for Baby</button>
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- ALL PAGE -->
+  <div class="page active" id="page-all">
+
+    <div class="trip-banner">
+      <div class="trip-chip france">
+        <div class="trip-chip-flag">🇫🇷</div>
+        <div class="trip-chip-info">
+          <div class="trip-chip-title">France</div>
+          <div class="trip-chip-dates">May 18 – 24 · 7 nights</div>
+        </div>
+      </div>
+      <div class="trip-chip swiss">
+        <div class="trip-chip-flag">🇨🇭</div>
+        <div class="trip-chip-info">
+          <div class="trip-chip-title">Switzerland</div>
+          <div class="trip-chip-dates">May 25 – 30 · 6 nights</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SHARED DOCUMENTS -->
+    <div class="section" data-owner="shared">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-header-left">
+          <div class="section-icon">📋</div>
+          <div>
+            <div class="section-title">Documents & Money</div>
+            <div class="section-meta">Shared — all travelers</div>
+          </div>
+        </div>
+        <div class="section-header-right">
+          <div class="section-count" id="count-docs">0/0</div>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+      <div class="section-body open" id="body-docs">
+        <!-- items injected by JS -->
+      </div>
+    </div>
+
+    <!-- MALE CLOTHING -->
+    <div class="section" data-owner="male">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-header-left">
+          <div class="section-icon">👔</div>
+          <div>
+            <div class="section-title">Men's Clothing</div>
+            <div class="section-meta">Male Adult · Mix of France & Switzerland</div>
+          </div>
+        </div>
+        <div class="section-header-right">
+          <div class="section-count" id="count-mclothing">0/0</div>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+      <div class="section-body open" id="body-mclothing"></div>
+    </div>
+
+    <!-- MALE TOILETRIES -->
+    <div class="section" data-owner="male">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-header-left">
+          <div class="section-icon">🪒</div>
+          <div>
+            <div class="section-title">Men's Toiletries & Grooming</div>
+            <div class="section-meta">Male Adult</div>
+          </div>
+        </div>
+        <div class="section-header-right">
+          <div class="section-count" id="count-mtoil">0/0</div>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+      <div class="section-body open" id="body-mtoil"></div>
+    </div>
+
+    <!-- FEMALE CLOTHING -->
+    <div class="section" data-owner="female">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-header-left">
+          <div class="section-icon">👗</div>
+          <div>
+            <div class="section-title">Women's Clothing</div>
+            <div class="section-meta">Female Adult · Mix of France & Switzerland</div>
+          </div>
+        </div>
+        <div class="section-header-right">
+          <div class="section-count" id="count-fclothing">0/0</div>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+      <div class="section-body open" id="body-fclothing"></div>
+    </div>
+
+    <!-- FEMALE TOILETRIES -->
+    <div class="section" data-owner="female">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-header-left">
+          <div class="section-icon">💄</div>
+          <div>
+            <div class="section-title">Women's Toiletries & Beauty</div>
+            <div class="section-meta">Female Adult</div>
+          </div>
+        </div>
+        <div class="section-header-right">
+          <div class="section-count" id="count-ftoil">0/0</div>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+      <div class="section-body open" id="body-ftoil"></div>
+    </div>
+
+    <!-- BABY CLOTHING -->
+    <div class="section" data-owner="baby">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-header-left">
+          <div class="section-icon">🧸</div>
+          <div>
+            <div class="section-title">Baby Clothing</div>
+            <div class="section-meta">4-Month-Old · Layers for varied weather</div>
+          </div>
+        </div>
+        <div class="section-header-right">
+          <div class="section-count" id="count-bclothing">0/0</div>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+      <div class="section-body open" id="body-bclothing"></div>
+    </div>
+
+    <!-- BABY FEEDING -->
+    <div class="section" data-owner="baby">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-header-left">
+          <div class="section-icon">🍼</div>
+          <div>
+            <div class="section-title">Baby Feeding & Nursing</div>
+            <div class="section-meta">4-Month-Old</div>
+          </div>
+        </div>
+        <div class="section-header-right">
+          <div class="section-count" id="count-bfeeding">0/0</div>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+      <div class="section-body open" id="body-bfeeding"></div>
+    </div>
+
+    <!-- BABY SLEEP -->
+    <div class="section" data-owner="baby">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-header-left">
+          <div class="section-icon">😴</div>
+          <div>
+            <div class="section-title">Baby Sleep & Comfort</div>
+            <div class="section-meta">4-Month-Old</div>
+          </div>
+        </div>
+        <div class="section-header-right">
+          <div class="section-count" id="count-bsleep">0/0</div>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+      <div class="section-body open" id="body-bsleep"></div>
+    </div>
+
+    <!-- BABY HEALTH -->
+    <div class="section" data-owner="baby">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-header-left">
+          <div class="section-icon">🏥</div>
+          <div>
+            <div class="section-title">Baby Health & Safety</div>
+            <div class="section-meta">4-Month-Old · Essential medications & care</div>
+          </div>
+        </div>
+        <div class="section-header-right">
+          <div class="section-count" id="count-bhealth">0/0</div>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+      <div class="section-body open" id="body-bhealth"></div>
+    </div>
+
+    <!-- BABY GEAR -->
+    <div class="section" data-owner="baby">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-header-left">
+          <div class="section-icon">🛒</div>
+          <div>
+            <div class="section-title">Baby Gear & Travel Equipment</div>
+            <div class="section-meta">Stroller, carrier, and accessories</div>
+          </div>
+        </div>
+        <div class="section-header-right">
+          <div class="section-count" id="count-bgear">0/0</div>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+      <div class="section-body open" id="body-bgear"></div>
+    </div>
+
+    <!-- SHARED TECH -->
+    <div class="section" data-owner="shared">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-header-left">
+          <div class="section-icon">💻</div>
+          <div>
+            <div class="section-title">Tech & Electronics</div>
+            <div class="section-meta">Shared — all travelers</div>
+          </div>
+        </div>
+        <div class="section-header-right">
+          <div class="section-count" id="count-tech">0/0</div>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+      <div class="section-body open" id="body-tech"></div>
+    </div>
+
+    <!-- SHARED MISC -->
+    <div class="section" data-owner="shared">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-header-left">
+          <div class="section-icon">🎒</div>
+          <div>
+            <div class="section-title">Bags & Miscellaneous</div>
+            <div class="section-meta">Shared — luggage & extras</div>
+          </div>
+        </div>
+        <div class="section-header-right">
+          <div class="section-count" id="count-misc">0/0</div>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+      <div class="section-body open" id="body-misc"></div>
+    </div>
+
+    <button class="reset-btn" onclick="resetAll()">↺ Reset All Checkboxes</button>
+  </div>
+
+  <!-- INDIVIDUAL PAGES -->
+  <div class="page" id="page-male"></div>
+  <div class="page" id="page-female"></div>
+  <div class="page" id="page-baby"></div>
+
+  <!-- PLANE PAGE -->
+  <div class="page" id="page-plane">
+    <div class="plane-intro">
+      <div class="plane-intro-icon">✈️</div>
+      <div class="plane-intro-text">
+        <h3>Carry-On Essentials for Baby</h3>
+        <p>Everything you need within arm's reach during flights. Pack these in an easily accessible diaper bag or personal item — not buried in the overhead bin. Items marked <strong>🔑 Essential</strong> should be in your personal item, not overhead storage.</p>
+      </div>
+    </div>
+
+    <div class="section" data-owner="plane">
+      <div class="section-header open" onclick="toggleSection(this)">
+        <div class="section-header-left">
+          <div class="section-icon">🍼</div>
+          <div>
+            <div class="section-title">Feeding During Flight</div>
+            <div class="section-meta">Nursing & bottle essentials</div>
+          </div>
+        </div>
+        <div class="section-header-right">
+          <div class="section-count" id="count-pfeeding">0/0</div>
+          <svg class="chevron open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+      <div class="section-body open" id="body-pfeeding"></div>
+    </div>
+
+    <div class="section" data-owner="plane">
+      <div class="section-header open" onclick="toggleSection(this)">
+        <div class="section-header-left">
+          <div class="section-icon">🧷</div>
+          <div>
+            <div class="section-title">Diapering On the Plane</div>
+            <div class="section-meta">Compact changing kit</div>
+          </div>
+        </div>
+        <div class="section-header-right">
+          <div class="section-count" id="count-pdiaper">0/0</div>
+          <svg class="chevron open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+      <div class="section-body open" id="body-pdiaper"></div>
+    </div>
+
+    <div class="section" data-owner="plane">
+      <div class="section-header open" onclick="toggleSection(this)">
+        <div class="section-header-left">
+          <div class="section-icon">😌</div>
+          <div>
+            <div class="section-title">Soothing & Comfort</div>
+            <div class="section-meta">Calm the baby during takeoff/landing</div>
+          </div>
+        </div>
+        <div class="section-header-right">
+          <div class="section-count" id="count-psoothe">0/0</div>
+          <svg class="chevron open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+      <div class="section-body open" id="body-psoothe"></div>
+    </div>
+
+    <div class="section" data-owner="plane">
+      <div class="section-header open" onclick="toggleSection(this)">
+        <div class="section-header-left">
+          <div class="section-icon">👕</div>
+          <div>
+            <div class="section-title">Baby Clothing on Plane</div>
+            <div class="section-meta">Changes in case of blowouts or spills</div>
+          </div>
+        </div>
+        <div class="section-header-right">
+          <div class="section-count" id="count-pclothes">0/0</div>
+          <svg class="chevron open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+      <div class="section-body open" id="body-pclothes"></div>
+    </div>
+
+    <div class="section" data-owner="plane">
+      <div class="section-header open" onclick="toggleSection(this)">
+        <div class="section-header-left">
+          <div class="section-icon">💊</div>
+          <div>
+            <div class="section-title">Parent Survival Kit</div>
+            <div class="section-meta">For adults on the flight</div>
+          </div>
+        </div>
+        <div class="section-header-right">
+          <div class="section-count" id="count-psurvival">0/0</div>
+          <svg class="chevron open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+      <div class="section-body open" id="body-psurvival"></div>
+    </div>
+
+    <div class="section" data-owner="plane">
+      <div class="section-header open" onclick="toggleSection(this)">
+        <div class="section-header-left">
+          <div class="section-icon">💡</div>
+          <div>
+            <div class="section-title">Pro Tips for Flying with a 4-Month-Old</div>
+            <div class="section-meta">Read before you board!</div>
+          </div>
+        </div>
+        <div class="section-header-right">
+          <svg class="chevron open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+      <div class="section-body open" id="body-ptips" style="padding: 16px 22px 20px;">
+        <div style="display:grid; gap:10px;">
+          <div style="display:flex;gap:10px;align-items:flex-start;"><span style="font-size:18px;">🍼</span><p style="font-size:13px;line-height:1.6;color:var(--slate);"><strong>Nurse or bottle-feed during takeoff & landing</strong> — the swallowing action relieves ear pressure. Have a pacifier as backup.</p></div>
+          <div style="display:flex;gap:10px;align-items:flex-start;"><span style="font-size:18px;">💺</span><p style="font-size:13px;line-height:1.6;color:var(--slate);"><strong>Request a bassinet/bulkhead seat</strong> when booking — many airlines offer floor-mounted bassinets for babies under 6 months on long-haul flights.</p></div>
+          <div style="display:flex;gap:10px;align-items:flex-start;"><span style="font-size:18px;">🚿</span><p style="font-size:13px;line-height:1.6;color:var(--slate);"><strong>Wear baby through boarding</strong> using a soft carrier — keeps your hands free and keeps baby calm in the crowded gate area.</p></div>
+          <div style="display:flex;gap:10px;align-items:flex-start;"><span style="font-size:18px;">🎒</span><p style="font-size:13px;line-height:1.6;color:var(--slate);"><strong>Pack 2x more diapers than you think you need</strong> — delays happen. Rule of thumb: 1 diaper per hour of travel time + 4 extras.</p></div>
+          <div style="display:flex;gap:10px;align-items:flex-start;"><span style="font-size:18px;">🌡️</span><p style="font-size:13px;line-height:1.6;color:var(--slate);"><strong>Planes are dry and cold</strong> — dress baby in one more layer than you're wearing and use a light muslin blanket.</p></div>
+          <div style="display:flex;gap:10px;align-items:flex-start;"><span style="font-size:18px;">🛂</span><p style="font-size:13px;line-height:1.6;color:var(--slate);"><strong>TSA allows baby formula, breast milk, and purees</strong> in quantities exceeding 3.4oz. Declare at security.</p></div>
+          <div style="display:flex;gap:10px;align-items:flex-start;"><span style="font-size:18px;">😴</span><p style="font-size:13px;line-height:1.6;color:var(--slate);"><strong>Book overnight flights when possible</strong> for Atlantic crossings — babies sleep better and so do you.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <button class="reset-btn" onclick="resetAll()">↺ Reset All Checkboxes</button>
+  </div>
+
+</div>
+
+<div class="footer">
+  <p>🛫 France: May 18–24 &nbsp;|&nbsp; 🏔️ Switzerland: May 25–30 &nbsp;|&nbsp; Amazon links open for product inspiration</p>
+</div>
+
+<script>
+// ===================== DATA =====================
+const SECTIONS = {
+  docs: {
+    label: 'Documents & Money',
+    owner: 'shared',
+    items: [
+      { name: 'Passports (all 3)', note: 'Check expiry — must be valid 6+ months beyond return', tags: ['both'], essential: true, amazon: null },
+      { name: "Baby's Passport", note: 'Newborn passport — verify it arrived', tags: ['both'], essential: true, amazon: null },
+      { name: 'Travel Insurance Documents', note: 'Print + digital copy; includes medical evacuation', tags: ['both'], essential: true, amazon: 'https://www.amazon.com/s?k=travel+document+organizer' },
+      { name: 'Flight Confirmation Printouts', note: 'All legs — France + Switzerland', tags: ['both'], amazon: null },
+      { name: 'Hotel/Accommodation Confirmations', note: 'All properties for both countries', tags: ['both'], amazon: null },
+      { name: 'Credit Cards (notify bank of travel)', note: 'At least 2 different cards; Visa + Mastercard for max acceptance', tags: ['both'], amazon: null },
+      { name: 'Cash: Euros (€)', note: 'France — aim for €200–300 in small bills', tags: ['france'], amazon: null },
+      { name: 'Cash: Swiss Francs (CHF)', note: 'Switzerland — ATMs widely available, but CHF for trains/tips', tags: ['swiss'], amazon: null },
+      { name: 'Swiss Travel Pass or Rail Tickets', note: 'Pre-purchased passes for CH trains/gondolas', tags: ['swiss'], amazon: null },
+      { name: 'International Driver\'s License (if renting)', note: 'Required in both countries alongside US license', tags: ['both'], amazon: null },
+      { name: 'Emergency Contact Card', note: 'Laminated — local hospital, embassy, insurance numbers', tags: ['both'], essential: true, amazon: null },
+      { name: 'Travel Document Organizer', note: 'RFID-blocking passport wallet', tags: ['both'], amazon: 'https://www.amazon.com/s?k=travel+document+organizer+RFID+passport' },
+    ]
+  },
+  mclothing: {
+    label: "Men's Clothing",
+    owner: 'male',
+    items: [
+      { name: 'Lightweight Chinos / Pants (3 pairs)', note: 'Neutral tones — works for cities & mountain towns', tags: ['both'], amazon: 'https://www.amazon.com/s?k=mens+lightweight+travel+chinos' },
+      { name: 'Jeans (1 pair)', note: 'Versatile for evenings in France', tags: ['france'], amazon: 'https://www.amazon.com/s?k=mens+slim+travel+jeans' },
+      { name: 'Button-Down Shirts (3)', note: 'Wrinkle-resistant; French dinners & day wear', tags: ['both'], amazon: 'https://www.amazon.com/s?k=mens+wrinkle+resistant+travel+shirt' },
+      { name: 'T-Shirts / Henleys (4)', note: 'Layering base for Switzerland mountains', tags: ['both'], amazon: 'https://www.amazon.com/s?k=mens+merino+wool+t+shirt+travel' },
+      { name: 'Lightweight Fleece / Midlayer (1)', note: 'Essential for CH alpine weather — layering system', tags: ['swiss'], amazon: 'https://www.amazon.com/s?k=mens+lightweight+fleece+jacket+travel' },
+      { name: 'Waterproof Shell Jacket (1)', note: 'Zermatt/Grindelwald weather is unpredictable in May', tags: ['swiss'], essential: true, amazon: 'https://www.amazon.com/s?k=mens+lightweight+waterproof+jacket+packable' },
+      { name: 'Shorts (2 pairs)', note: 'Warm days in France', tags: ['france'], amazon: 'https://www.amazon.com/s?k=mens+travel+shorts' },
+      { name: 'Swimsuit (1)', note: 'Lake Brienz area / hotel pools', tags: ['swiss'], amazon: 'https://www.amazon.com/s?k=mens+swim+trunks' },
+      { name: 'Comfortable Walking Sneakers', note: 'City use — Paris/French towns; well broken-in', tags: ['both'], amazon: 'https://www.amazon.com/s?k=mens+comfortable+walking+sneakers+travel' },
+      { name: 'Hiking / Trail Shoes (1 pair)', note: 'Grindelwald First Cliff Walk, Gorner Gorge', tags: ['swiss'], essential: true, amazon: 'https://www.amazon.com/s?k=mens+lightweight+hiking+shoes+trail' },
+      { name: 'Sandals or Casual Slip-Ons (1 pair)', note: 'Hotel, casual evenings', tags: ['both'], amazon: 'https://www.amazon.com/s?k=mens+travel+sandals' },
+      { name: 'Socks (7 pairs, mix ankle + hiking)', note: 'Pack merino wool for odor resistance', tags: ['both'], amazon: 'https://www.amazon.com/s?k=merino+wool+socks+mens+travel' },
+      { name: 'Underwear (7 pairs)', note: 'Moisture-wicking preferred', tags: ['both'], amazon: 'https://www.amazon.com/s?k=mens+travel+moisture+wicking+underwear' },
+      { name: 'Dress Shirt + Smart Trousers (1 set)', note: 'Nice dinner out in France', tags: ['france'], amazon: null },
+      { name: 'Light Beanie / Wool Hat', note: 'Swiss alpine days — temps can drop quickly', tags: ['swiss'], amazon: 'https://www.amazon.com/s?k=lightweight+merino+beanie' },
+      { name: 'Sunglasses', note: 'Essential — UV glare off snow/water in CH', tags: ['both'], amazon: 'https://www.amazon.com/s?k=polarized+sunglasses+mens' },
+      { name: 'Belt (1)', note: 'For dress pants/chinos', tags: ['both'], amazon: null },
+      { name: 'Pajamas / Sleepwear', note: '2 sets — layers for cooler Swiss nights', tags: ['both'], amazon: null },
+    ]
+  },
+  mtoil: {
+    label: "Men's Toiletries & Grooming",
+    owner: 'male',
+    items: [
+      { name: 'Deodorant', note: 'Solid preferred (no liquids restriction in carry-on)', tags: ['both'], amazon: 'https://www.amazon.com/s?k=mens+solid+deodorant+travel' },
+      { name: 'Shampoo + Conditioner', note: 'Travel-size bottles (≤100ml for carry-on)', tags: ['both'], amazon: 'https://www.amazon.com/s?k=travel+size+shampoo+conditioner+set' },
+      { name: 'Body Wash / Soap', note: 'Travel-size', tags: ['both'], amazon: 'https://www.amazon.com/s?k=travel+size+body+wash' },
+      { name: 'Face Wash + Moisturizer', note: 'High-altitude dryness in Switzerland', tags: ['both'], amazon: 'https://www.amazon.com/s?k=mens+face+moisturizer+travel+size' },
+      { name: 'Razor + Blades', note: 'Or pre-trip shave + electric trimmer', tags: ['both'], amazon: 'https://www.amazon.com/s?k=mens+travel+razor' },
+      { name: 'Toothbrush + Toothpaste', note: 'Travel-size toothpaste', tags: ['both'], amazon: 'https://www.amazon.com/s?k=travel+toothbrush+case' },
+      { name: 'Dental Floss', note: 'Small roll', tags: ['both'], amazon: null },
+      { name: 'Sunscreen SPF 50+', note: 'Critical at Swiss alpine elevations', tags: ['swiss'], essential: true, amazon: 'https://www.amazon.com/s?k=sunscreen+SPF+50+face+body+travel' },
+      { name: 'Lip Balm with SPF', note: 'Mountain sun is intense', tags: ['swiss'], amazon: 'https://www.amazon.com/s?k=lip+balm+SPF+30' },
+      { name: 'Nail Clippers', note: 'Checked bag item', tags: ['both'], amazon: null },
+      { name: 'Comb / Brush', note: null, tags: ['both'], amazon: null },
+      { name: 'Prescription Medications (full supply)', note: 'Extra 3-day supply + prescription letter', tags: ['both'], essential: true, amazon: null },
+      { name: 'Ibuprofen / Tylenol', note: 'Personal supply', tags: ['both'], amazon: 'https://www.amazon.com/s?k=ibuprofen+travel+pack' },
+      { name: 'Antidiarrheal + Antacid', note: 'Rich French food!', tags: ['france'], amazon: 'https://www.amazon.com/s?k=travel+health+kit+imodium+antacid' },
+      { name: 'Toiletry Bag (TSA approved)', note: 'Clear quart-size for liquids', tags: ['both'], amazon: 'https://www.amazon.com/s?k=TSA+approved+toiletry+bag+clear' },
+    ]
+  },
+  fclothing: {
+    label: "Women's Clothing",
+    owner: 'female',
+    items: [
+      { name: 'Versatile Dresses (3)', note: 'Day-to-evening; wrinkle-resistant fabrics', tags: ['both'], amazon: 'https://www.amazon.com/s?k=womens+travel+wrap+dress+wrinkle+resistant' },
+      { name: 'Lightweight Trousers / Pants (2 pairs)', note: 'Comfortable for long walks; dressy enough for dinners', tags: ['both'], amazon: 'https://www.amazon.com/s?k=womens+lightweight+travel+pants' },
+      { name: 'Jeans (1 pair)', note: 'Versatile; evening wear in France', tags: ['france'], amazon: null },
+      { name: 'T-Shirts / Tanks (4)', note: 'Moisture-wicking; base layers for CH', tags: ['both'], amazon: 'https://www.amazon.com/s?k=womens+merino+wool+tshirt+travel' },
+      { name: 'Light Blouses / Smart Tops (3)', note: 'French café culture; stylish but comfortable', tags: ['france'], amazon: 'https://www.amazon.com/s?k=womens+lightweight+blouse+travel' },
+      { name: 'Fleece or Lightweight Sweater', note: 'Essential for Swiss alpine towns', tags: ['swiss'], amazon: 'https://www.amazon.com/s?k=womens+lightweight+fleece+pullover+travel' },
+      { name: 'Waterproof Shell Jacket', note: 'Must-have for Zermatt / Grindelwald', tags: ['swiss'], essential: true, amazon: 'https://www.amazon.com/s?k=womens+packable+waterproof+jacket' },
+      { name: 'Comfortable Walking Sneakers', note: 'Already broken in — cobblestones in France', tags: ['both'], amazon: 'https://www.amazon.com/s?k=womens+comfortable+walking+sneakers+city' },
+      { name: 'Hiking / Trail Shoes (1 pair)', note: 'Cliff walks and waterfall trails in CH', tags: ['swiss'], essential: true, amazon: 'https://www.amazon.com/s?k=womens+lightweight+hiking+shoes' },
+      { name: 'Comfortable Sandals / Flats', note: 'Evenings and lower-key days', tags: ['both'], amazon: 'https://www.amazon.com/s?k=womens+comfortable+travel+sandals' },
+      { name: 'Socks (7 pairs, mix ankle + hiking)', note: 'Merino wool for odor resistance', tags: ['both'], amazon: 'https://www.amazon.com/s?k=womens+merino+wool+socks' },
+      { name: 'Underwear (7–8 pairs)', note: 'Moisture-wicking', tags: ['both'], amazon: null },
+      { name: 'Bras (3, include nursing bra if BF)', note: 'Include at least 1–2 nursing bras if breastfeeding', tags: ['both'], amazon: 'https://www.amazon.com/s?k=nursing+bra+travel+comfortable' },
+      { name: 'Nursing Pads (disposable)', note: 'If breastfeeding — pack generously', tags: ['both'], essential: true, amazon: 'https://www.amazon.com/s?k=disposable+nursing+pads' },
+      { name: 'Light Beanie / Hat', note: 'Swiss alpine days', tags: ['swiss'], amazon: 'https://www.amazon.com/s?k=womens+lightweight+beanie+merino' },
+      { name: 'Scarf (lightweight, large)', note: 'Doubles as nursing cover, baby wrap, and style piece in France', tags: ['both'], amazon: 'https://www.amazon.com/s?k=womens+large+lightweight+travel+scarf' },
+      { name: 'Sunglasses', note: 'UV polarized — alpine sun reflection', tags: ['both'], amazon: 'https://www.amazon.com/s?k=womens+polarized+sunglasses' },
+      { name: 'Pajamas / Sleepwear (2 sets)', note: 'Nursing-friendly if breastfeeding', tags: ['both'], amazon: null },
+    ]
+  },
+  ftoil: {
+    label: "Women's Toiletries & Beauty",
+    owner: 'female',
+    items: [
+      { name: 'Shampoo + Conditioner', note: 'Travel-size; or solid shampoo bar (no liquid limits)', tags: ['both'], amazon: 'https://www.amazon.com/s?k=travel+size+shampoo+conditioner+set+women' },
+      { name: 'Body Wash / Soap', note: 'Travel-size', tags: ['both'], amazon: null },
+      { name: 'Face Wash + Toner + Moisturizer', note: 'Decant into small containers', tags: ['both'], amazon: 'https://www.amazon.com/s?k=travel+size+skincare+set+women' },
+      { name: 'Sunscreen SPF 50+ (face & body)', note: 'Essential for Swiss elevations', tags: ['swiss'], essential: true, amazon: 'https://www.amazon.com/s?k=womens+sunscreen+SPF+50+travel+size' },
+      { name: 'Makeup Essentials (minimal)', note: 'Mascara, concealer, tinted SPF lip balm, blush', tags: ['both'], amazon: 'https://www.amazon.com/s?k=travel+makeup+essentials+set' },
+      { name: 'Makeup Remover Wipes', note: 'Travel packs', tags: ['both'], amazon: 'https://www.amazon.com/s?k=makeup+remover+wipes+travel+pack' },
+      { name: 'Deodorant', note: 'Solid preferred for carry-on', tags: ['both'], amazon: null },
+      { name: 'Toothbrush + Toothpaste', note: null, tags: ['both'], amazon: null },
+      { name: 'Hair Ties + Bobby Pins', note: 'Pack more than you think', tags: ['both'], amazon: null },
+      { name: 'Travel Hair Dryer or Adapter', note: 'European outlets are 220V — verify your dryer is dual voltage', tags: ['both'], amazon: 'https://www.amazon.com/s?k=travel+hair+dryer+dual+voltage+220v' },
+      { name: 'Universal Travel Adapter', note: 'France (Type E) + Switzerland (Type J) — different plugs!', tags: ['both'], essential: true, amazon: 'https://www.amazon.com/s?k=universal+travel+adapter+europe+type+E+J' },
+      { name: 'Feminine Hygiene Products', note: 'Pack full supply — may be hard to find specific brands', tags: ['both'], amazon: null },
+      { name: 'Prescription Medications', note: 'Extra supply + prescription letter from doctor', tags: ['both'], essential: true, amazon: null },
+      { name: 'Nipple Cream (if nursing)', note: 'Lanolin-based; TSA-approved size', tags: ['both'], amazon: 'https://www.amazon.com/s?k=lanolin+nipple+cream+travel' },
+      { name: 'Toiletry / Makeup Bag', note: 'Hanging organizer is very convenient in hotels', tags: ['both'], amazon: 'https://www.amazon.com/s?k=hanging+toiletry+bag+travel+women' },
+    ]
+  },
+  bclothing: {
+    label: 'Baby Clothing (4-Month-Old)',
+    owner: 'baby',
+    items: [
+      { name: 'Onesies, long-sleeve (7)', note: 'Primary layer — pack for daily changes + blowouts', tags: ['both'], amazon: 'https://www.amazon.com/s?k=baby+long+sleeve+onesies+4+months' },
+      { name: 'Onesies, short-sleeve (5)', note: 'Warm days in France', tags: ['france'], amazon: 'https://www.amazon.com/s?k=baby+short+sleeve+onesies' },
+      { name: 'Pants / Leggings (5 pairs)', note: 'Soft, stretchy; pairs with onesies', tags: ['both'], amazon: 'https://www.amazon.com/s?k=baby+pants+leggings+4+months' },
+      { name: 'Sleeper / Footie Pajamas (4)', note: '2 warm for CH nights; 2 lighter for France', tags: ['both'], amazon: 'https://www.amazon.com/s?k=baby+footie+pajamas+4+months' },
+      { name: 'Sleep Sack / Wearable Blanket (2)', note: 'Check hotel crib situation; essential for safe sleep', tags: ['both'], essential: true, amazon: 'https://www.amazon.com/s?k=baby+sleep+sack+0.5+TOG+travel' },
+      { name: 'Warm Layering Outfit (2)', note: 'Fleece bunting or thicker layers for Swiss mountain days', tags: ['swiss'], essential: true, amazon: 'https://www.amazon.com/s?k=baby+fleece+bunting+4+months' },
+      { name: 'Sun Hat (wide brim)', note: 'Essential even in May — French sun + CH reflection', tags: ['both'], essential: true, amazon: 'https://www.amazon.com/s?k=baby+sun+hat+wide+brim+UPF' },
+      { name: 'Scratch Mittens / Socks (5 pairs)', note: 'Babies lose heat through feet; also prevents face scratching', tags: ['both'], amazon: 'https://www.amazon.com/s?k=baby+scratch+mittens+socks+newborn' },
+      { name: 'Snowsuit / Bunting (1)', note: 'Zermatt can be cold — especially at altitude split days', tags: ['swiss'], amazon: 'https://www.amazon.com/s?k=baby+snowsuit+bunting+4+months' },
+    ]
+  },
+  bfeeding: {
+    label: 'Baby Feeding & Nursing',
+    owner: 'baby',
+    items: [
+      { name: 'Bottles (4–6)', note: 'Even if breastfeeding — pumped milk for flights & outings', tags: ['both'], amazon: 'https://www.amazon.com/s?k=baby+bottles+4+months+anti+colic' },
+      { name: 'Bottle Brush (travel-size)', note: 'Compact foldable style', tags: ['both'], amazon: 'https://www.amazon.com/s?k=travel+bottle+brush+baby+compact' },
+      { name: 'Bottle Drying Rack (travel)', note: 'Foldable silicon mat style', tags: ['both'], amazon: 'https://www.amazon.com/s?k=travel+bottle+drying+rack+foldable' },
+      { name: 'Baby Dish Soap', note: 'Small travel bottle', tags: ['both'], amazon: 'https://www.amazon.com/s?k=baby+dish+soap+travel+size' },
+      { name: 'Breast Pump (portable/electric)', note: 'Verify 220V compatibility or bring adapter + converter', tags: ['both'], essential: true, amazon: 'https://www.amazon.com/s?k=portable+electric+breast+pump+travel' },
+      { name: 'Breast Milk Storage Bags', note: 'Can freeze at hotels with freezers; ask ahead', tags: ['both'], amazon: 'https://www.amazon.com/s?k=breast+milk+storage+bags' },
+      { name: 'Insulated Bag for Milk', note: 'Keep pumped milk cold during outings', tags: ['both'], amazon: 'https://www.amazon.com/s?k=breast+milk+cooler+bag+travel' },
+      { name: 'Nursing Cover / Lightweight Blanket', note: 'For public nursing — muslin works great', tags: ['both'], amazon: 'https://www.amazon.com/s?k=nursing+cover+breathable+muslin' },
+      { name: 'Burp Cloths (8–10)', note: 'You will need more than you think', tags: ['both'], amazon: 'https://www.amazon.com/s?k=burp+cloths+baby+pack' },
+      { name: 'Pacifiers (3–4)', note: 'Bring backups; one will fall on the floor of a Paris café', tags: ['both'], amazon: 'https://www.amazon.com/s?k=baby+pacifier+4+months' },
+      { name: 'Pacifier Clip (2)', note: 'Keeps pacifier attached to clothing', tags: ['both'], amazon: 'https://www.amazon.com/s?k=pacifier+clip' },
+      { name: 'Formula (if using)', note: 'Bring full supply — US formula not guaranteed abroad', tags: ['both'], essential: true, amazon: 'https://www.amazon.com/s?k=baby+formula+travel+packs' },
+    ]
+  },
+  bsleep: {
+    label: 'Baby Sleep & Comfort',
+    owner: 'baby',
+    items: [
+      { name: 'Portable Travel Crib / Pack-n-Play', note: 'Many hotels provide cribs — confirm in advance; bring as backup', tags: ['both'], amazon: 'https://www.amazon.com/s?k=portable+travel+crib+lightweight' },
+      { name: 'Fitted Crib Sheet (2 travel-size)', note: 'Hotel cribs may not have fitted sheets', tags: ['both'], essential: true, amazon: 'https://www.amazon.com/s?k=portable+crib+fitted+sheet+travel' },
+      { name: 'White Noise Machine (travel)', note: 'Drowns out hotel noise; helps maintain sleep routine', tags: ['both'], amazon: 'https://www.amazon.com/s?k=travel+white+noise+machine+baby+compact' },
+      { name: 'Sleep Sack (2 — different TOGs)', note: '1.0 TOG for France; 2.5 TOG for CH', tags: ['both'], essential: true, amazon: 'https://www.amazon.com/s?k=baby+sleep+sack+TOG+travel' },
+      { name: 'Blackout Curtain Clips / Travel Shade', note: 'Suction cup window blackout — huge help for nap time in bright hotels', tags: ['both'], amazon: 'https://www.amazon.com/s?k=travel+blackout+curtain+baby+suction' },
+      { name: "Baby's Lovey / Comfort Item", note: 'Familiar smell and feel helps in new environments', tags: ['both'], amazon: null },
+      { name: 'Muslin Blankets (3)', note: 'Swaddle, sun shade, nursing cover, changing mat — infinite uses', tags: ['both'], amazon: 'https://www.amazon.com/s?k=muslin+baby+blanket+swaddle' },
+    ]
+  },
+  bhealth: {
+    label: 'Baby Health & Safety',
+    owner: 'baby',
+    items: [
+      { name: 'Infant Acetaminophen (Tylenol)', note: 'Under 6 months — verify dosage with pediatrician before trip', tags: ['both'], essential: true, amazon: 'https://www.amazon.com/s?k=infant+tylenol+acetaminophen' },
+      { name: 'Saline Nasal Drops', note: 'Dry cabin air; mountain dry air in CH', tags: ['both'], essential: true, amazon: 'https://www.amazon.com/s?k=saline+nasal+drops+baby+infant' },
+      { name: 'Nasal Aspirator (NoseFrida or similar)', note: 'Non-negotiable travel item for infants', tags: ['both'], essential: true, amazon: 'https://www.amazon.com/s?k=nosefrida+nasal+aspirator' },
+      { name: 'Diaper Rash Cream', note: 'Travel-size; heat and humidity can cause flares', tags: ['both'], amazon: 'https://www.amazon.com/s?k=diaper+rash+cream+travel+size' },
+      { name: 'Baby Sunscreen SPF 50+', note: 'Mineral-only for 4-month-olds; apply to exposed areas only', tags: ['both'], essential: true, amazon: 'https://www.amazon.com/s?k=baby+mineral+sunscreen+SPF+50+newborn' },
+      { name: 'Baby Gas Drops (Simethicone)', note: 'Altitude changes and new environments can cause gassiness', tags: ['both'], amazon: 'https://www.amazon.com/s?k=mylicon+infant+gas+drops' },
+      { name: 'Digital Thermometer', note: 'Rectal most accurate for infants', tags: ['both'], essential: true, amazon: 'https://www.amazon.com/s?k=infant+rectal+digital+thermometer' },
+      { name: 'Baby Nail File / Scissors', note: 'Safety nail scissors with rounded tip', tags: ['both'], amazon: 'https://www.amazon.com/s?k=baby+nail+scissors+rounded' },
+      { name: 'Pediatric Travel Health Records', note: 'Vaccination card + last checkup notes; doctor contact info', tags: ['both'], essential: true, amazon: null },
+      { name: 'Baby-Safe Insect Repellent', note: 'DEET-free; France countryside evenings', tags: ['france'], amazon: 'https://www.amazon.com/s?k=baby+safe+insect+repellent+DEET+free' },
+      { name: 'Travel First Aid Kit', note: 'Include gauze, bandaids, antiseptic wipes, tweezers', tags: ['both'], amazon: 'https://www.amazon.com/s?k=travel+first+aid+kit+baby+family' },
+    ]
+  },
+  bgear: {
+    label: 'Baby Gear & Travel Equipment',
+    owner: 'baby',
+    items: [
+      { name: 'Lightweight Travel Stroller', note: 'Cobblestones in France — 4-wheel is better than 3. Check gate-check policy.', tags: ['both'], essential: true, amazon: 'https://www.amazon.com/s?k=lightweight+travel+stroller+compact+foldable' },
+      { name: 'Stroller Rain Cover', note: 'Swiss weather is unpredictable', tags: ['swiss'], amazon: 'https://www.amazon.com/s?k=stroller+rain+cover+universal' },
+      { name: 'Stroller Sunshade Extender', note: 'Blocks side sun; French midday heat', tags: ['france'], amazon: 'https://www.amazon.com/s?k=stroller+sunshade+attachment+UV' },
+      { name: 'Baby Carrier / Soft Wrap', note: 'Essential for Grindelwald cliff walk, gorge trails, cobblestone streets. Hands-free.', tags: ['both'], essential: true, amazon: 'https://www.amazon.com/s?k=baby+carrier+4+months+soft+structured+ergonomic' },
+      { name: 'Diaper Bag (backpack style)', note: 'Hands-free; fits stroller straps. Extra capacity for CH day hikes.', tags: ['both'], essential: true, amazon: 'https://www.amazon.com/s?k=diaper+bag+backpack+large+capacity' },
+      { name: 'Portable Changing Pad', note: 'Foldable waterproof mat — not all restrooms have changing tables', tags: ['both'], amazon: 'https://www.amazon.com/s?k=portable+changing+pad+foldable+waterproof' },
+      { name: 'Diapers (full supply + extras)', note: 'US brands hard to find in Europe. Bring 12–15 per day of travel.', tags: ['both'], essential: true, amazon: 'https://www.amazon.com/s?k=pampers+swaddlers+size+1+2+box' },
+      { name: 'Baby Wipes (large pack)', note: 'Sensitive skin; no fragrance', tags: ['both'], essential: true, amazon: 'https://www.amazon.com/s?k=baby+wipes+sensitive+unscented+large+pack' },
+      { name: 'Wet Bags (3 reusable)', note: 'Dirty diapers, wet clothes — absolute must in Europe', tags: ['both'], amazon: 'https://www.amazon.com/s?k=reusable+wet+bag+baby+waterproof' },
+      { name: 'Stroller Hook / Bag Clips (2)', note: 'Hang diaper bag / shopping bags from stroller handles', tags: ['both'], amazon: 'https://www.amazon.com/s?k=stroller+hooks+clips+bag+hanger' },
+      { name: 'Baby Monitor (travel)', note: 'If staying in rooms separated from baby', tags: ['both'], amazon: 'https://www.amazon.com/s?k=travel+baby+monitor+audio' },
+    ]
+  },
+  tech: {
+    label: 'Tech & Electronics',
+    owner: 'shared',
+    items: [
+      { name: 'Universal Travel Adapter (Type E + Type J)', note: 'France = Type E/F; Switzerland = Type J. DIFFERENT!', tags: ['both'], essential: true, amazon: 'https://www.amazon.com/s?k=universal+travel+adapter+all+in+one+type+E+J' },
+      { name: 'Power Bank (20,000mAh)', note: 'Long days out — charges phone, baby monitor, earbuds', tags: ['both'], amazon: 'https://www.amazon.com/s?k=portable+power+bank+20000mah+fast+charge' },
+      { name: 'Smartphones (fully backed up)', note: 'Enable international plan or get local SIMs', tags: ['both'], amazon: null },
+      { name: 'Camera + Memory Cards', note: 'Extra cards — you WILL take 1000 photos', tags: ['both'], amazon: 'https://www.amazon.com/s?k=travel+camera+compact+mirrorless' },
+      { name: 'USB-C / Lightning Charging Cables', note: '2 of each type; cables fail at the worst times', tags: ['both'], amazon: 'https://www.amazon.com/s?k=USB+C+lightning+cable+travel+set' },
+      { name: 'Multi-Port USB Charger', note: 'Charge multiple devices from 1 adapter port', tags: ['both'], amazon: 'https://www.amazon.com/s?k=multi+port+USB+wall+charger+travel' },
+      { name: 'Noise-Canceling Earbuds (each)', note: 'Flights; parent sanity during nap times', tags: ['both'], amazon: 'https://www.amazon.com/s?k=noise+canceling+earbuds+wireless' },
+      { name: 'Portable Baby Monitor', note: 'Audio monitor for hotel rooms', tags: ['both'], amazon: null },
+      { name: 'E-Reader or Tablet (optional)', note: 'Downloaded content for flights — works offline', tags: ['both'], amazon: 'https://www.amazon.com/s?k=kindle+paperwhite+travel' },
+    ]
+  },
+  misc: {
+    label: 'Bags & Miscellaneous',
+    owner: 'shared',
+    items: [
+      { name: 'Main Checked Suitcase(s)', note: 'Check weight limits; Swiss trains have luggage storage but not everywhere', tags: ['both'], amazon: 'https://www.amazon.com/s?k=lightweight+checked+luggage+hardshell' },
+      { name: 'Carry-On Bag (1 per adult)', note: 'Must fit overhead bin; check airline size requirements', tags: ['both'], amazon: 'https://www.amazon.com/s?k=carry+on+luggage+spinner+20+inch' },
+      { name: 'Packing Cubes (set)', note: 'Organize each traveler in their own color; saves hotel chaos', tags: ['both'], amazon: 'https://www.amazon.com/s?k=packing+cubes+set+luggage+organizer' },
+      { name: 'Reusable Shopping Bag (2–3)', note: 'Plastic bags often banned or charged for in France + CH', tags: ['both'], amazon: 'https://www.amazon.com/s?k=reusable+shopping+tote+bag+foldable' },
+      { name: 'Luggage Locks (TSA approved)', note: 'For checked bags', tags: ['both'], amazon: 'https://www.amazon.com/s?k=TSA+approved+luggage+lock' },
+      { name: 'Luggage Tags (all bags)', note: 'With name, phone, and email inside and outside', tags: ['both'], amazon: 'https://www.amazon.com/s?k=luggage+tags+personalized' },
+      { name: 'Collapsible Water Bottles (2)', note: 'Swiss tap water is exceptional; save money and plastic', tags: ['both'], amazon: 'https://www.amazon.com/s?k=collapsible+water+bottle+travel' },
+      { name: 'Snacks for Travel Days', note: 'Protein bars, nuts, crackers for airports + trains', tags: ['both'], amazon: 'https://www.amazon.com/s?k=travel+snacks+protein+bars+variety+pack' },
+      { name: 'Small Umbrella (compact)', note: 'Fits in daypack', tags: ['both'], amazon: 'https://www.amazon.com/s?k=compact+travel+umbrella+windproof' },
+      { name: 'Laundry Bag (dirty clothes)', note: 'Separates dirty from clean', tags: ['both'], amazon: 'https://www.amazon.com/s?k=travel+laundry+bag+dirty+clothes' },
+      { name: 'Travel Laundry Soap (packets)', note: 'Hand-wash essentials in sink to stretch clothing', tags: ['both'], amazon: 'https://www.amazon.com/s?k=travel+laundry+soap+packets' },
+      { name: 'Day Backpack (1)', note: 'For excursions — stroller bag or separate lightweight pack', tags: ['both'], amazon: 'https://www.amazon.com/s?k=lightweight+daypack+travel+20L' },
+    ]
+  }
+};
+
+const PLANE_SECTIONS = {
+  pfeeding: {
+    label: 'Feeding During Flight',
+    owner: 'plane',
+    items: [
+      { name: '🔑 Pre-filled bottle(s) of breast milk or formula', note: 'TSA allows > 3.4oz for baby — declare at security', essential: true, amazon: 'https://www.amazon.com/s?k=baby+bottles+travel+wide+neck' },
+      { name: '🔑 Formula dispenser with pre-measured scoops', note: 'For easy bottle prep mid-flight without spilling powder', essential: true, amazon: 'https://www.amazon.com/s?k=formula+dispenser+travel+portable' },
+      { name: 'Breast pump (carry-on, with ice pack for milk)', note: 'Cold milk stays safe up to 24 hrs with ice', amazon: 'https://www.amazon.com/s?k=portable+wearable+breast+pump' },
+      { name: 'Extra bottles (2)', note: 'In case one is dropped or contaminated', amazon: null },
+      { name: 'Burp cloths (4–5)', note: 'You will use all of them', essential: true, amazon: null },
+      { name: 'Nursing cover / large muslin', note: 'Doubles as blanket for baby', amazon: null },
+    ]
+  },
+  pdiaper: {
+    label: 'Diapering On the Plane',
+    owner: 'plane',
+    items: [
+      { name: '🔑 Diapers (1 per hour + 4 extras)', note: 'For a 10hr flight: ~15 diapers minimum', essential: true, amazon: 'https://www.amazon.com/s?k=pampers+travel+diapers+size+1' },
+      { name: '🔑 Baby wipes (large resealable pack)', note: 'Unscented, sensitive; multi-purpose', essential: true, amazon: 'https://www.amazon.com/s?k=baby+wipes+sensitive+travel+resealable' },
+      { name: 'Portable changing pad (foldable)', note: 'Airplane changing tables are tiny — your pad makes it easier', amazon: 'https://www.amazon.com/s?k=portable+changing+pad+foldable' },
+      { name: 'Diaper rash cream (travel tube)', note: 'Long flights = long time in a diaper', amazon: 'https://www.amazon.com/s?k=diaper+rash+cream+travel' },
+      { name: 'Diaper disposal bags (10+)', note: 'Sealed trash bags for used diapers — courtesy to fellow passengers!', amazon: 'https://www.amazon.com/s?k=diaper+disposal+bags+travel' },
+      { name: 'Wet bag (2)', note: 'Soiled clothes; wet items', amazon: null },
+    ]
+  },
+  psoothe: {
+    label: 'Soothing & Comfort',
+    owner: 'plane',
+    items: [
+      { name: '🔑 Pacifier (2 + clip)', note: 'For takeoff & landing ear pressure; keep on a clip so it stays clean', essential: true, amazon: 'https://www.amazon.com/s?k=pacifier+4+months+orthodontic+clip' },
+      { name: '🔑 Feed baby during takeoff & landing', note: 'Nursing or bottle — swallowing equalizes ear pressure naturally', essential: true, amazon: null },
+      { name: 'Baby carrier / soft wrap', note: 'Wear during boarding; keeps baby calm in noise & crowds', essential: true, amazon: 'https://www.amazon.com/s?k=baby+carrier+soft+structured+4+months' },
+      { name: 'Muslin blanket (2)', note: 'Swaddle, shade light, comfort layer — planes can be cold', amazon: 'https://www.amazon.com/s?k=muslin+swaddle+blanket+baby' },
+      { name: 'Familiar lovey / comfort item', note: 'Scent of home; something baby already associates with sleep', amazon: null },
+      { name: 'White noise app (downloaded offline)', note: 'Airplane engine sounds actually work, but an app gives control', amazon: 'https://www.amazon.com/s?k=white+noise+machine+travel+baby' },
+      { name: 'Baby Tylenol (if approved by pediatrician)', note: 'Some pediatricians recommend for ear pain on descent', amazon: 'https://www.amazon.com/s?k=infant+tylenol' },
+    ]
+  },
+  pclothes: {
+    label: 'Baby Clothing on Plane',
+    owner: 'plane',
+    items: [
+      { name: '🔑 Full outfit changes (3)', note: 'Blowouts happen. Spit-up happens. Bring more than you think.', essential: true, amazon: null },
+      { name: '🔑 Onesie + pants (2 sets in diaper bag)', note: 'Accessible without opening overhead bin', essential: true, amazon: null },
+      { name: 'Socks (3 pairs)', note: 'Cold plane cabin — feet lose heat fastest', amazon: null },
+      { name: 'Light fleece layer / zip-up', note: 'Planes are cold; layer over onesie', amazon: 'https://www.amazon.com/s?k=baby+fleece+zip+up+jacket+4+months' },
+      { name: 'Parent shirt change (1)', note: 'For YOU — after a blowout on your lap at 37,000 feet', amazon: null },
+    ]
+  },
+  psurvival: {
+    label: 'Parent Survival Kit (Carry-On)',
+    owner: 'plane',
+    items: [
+      { name: '🔑 Noise-canceling earbuds', note: 'For when baby finally sleeps and the passenger behind you reclines', essential: true, amazon: 'https://www.amazon.com/s?k=noise+canceling+earbuds+wireless+travel' },
+      { name: 'Eye mask + neck pillow', note: 'Sleep in shifts if baby cooperates', amazon: 'https://www.amazon.com/s?k=travel+eye+mask+neck+pillow+set' },
+      { name: 'Snacks (for adults)', note: 'Energy bars, nuts — baby needs constant attention, snacks = sanity', amazon: 'https://www.amazon.com/s?k=travel+snacks+healthy+flight' },
+      { name: 'Reusable water bottle', note: 'Stay hydrated — especially if nursing', amazon: 'https://www.amazon.com/s?k=reusable+water+bottle+lightweight+travel' },
+      { name: 'Hand sanitizer (travel size)', note: 'Planes are germy; frequent use', amazon: 'https://www.amazon.com/s?k=travel+hand+sanitizer+spray' },
+      { name: 'Saline nasal spray (baby + parent)', note: 'Cabin air is extremely dry', amazon: 'https://www.amazon.com/s?k=saline+nasal+spray+travel' },
+      { name: 'Entertainment downloaded offline', note: 'Shows, podcasts, books — for when baby sleeps', amazon: null },
+      { name: 'Compression socks (for adults)', note: 'Long transatlantic flights; reduces swelling', amazon: 'https://www.amazon.com/s?k=compression+socks+flight+travel' },
+    ]
+  }
+};
+
+// ===================== RENDER =====================
+let checkState = {};
+
+function renderSection(sectionId, data) {
+  const body = document.getElementById('body-' + sectionId);
+  if (!body) return;
+  body.innerHTML = data.items.map((item, i) => {
+    const id = sectionId + '_' + i;
+    checkState[id] = false;
+    const tags = (item.tags || []).map(t => `<span class="tag ${t}">${t === 'both' ? '🇫🇷🇨🇭' : t === 'france' ? '🇫🇷 France' : '🇨🇭 Swiss'}</span>`).join('');
+    const essential = item.essential ? '<span class="tag essential">⭐ Essential</span>' : '';
+    const amazonBtn = item.amazon ? `<a class="amazon-btn" href="${item.amazon}" target="_blank" rel="noopener">🛒 Amazon</a>` : '';
+    return `<div class="item" id="item-${id}">
+      <div class="item-checkbox" id="cb-${id}" onclick="toggleItem('${id}')"></div>
+      <div class="item-body">
+        <div class="item-name">${item.name}</div>
+        ${item.note ? `<div class="item-note">${item.note}</div>` : ''}
+        <div class="item-tags">${tags}${essential}</div>
+      </div>
+      ${amazonBtn}
+    </div>`;
+  }).join('');
+  updateCount(sectionId);
+}
+
+function updateCount(sectionId) {
+  const el = document.getElementById('count-' + sectionId);
+  if (!el) return;
+  const keys = Object.keys(checkState).filter(k => k.startsWith(sectionId + '_'));
+  const checked = keys.filter(k => checkState[k]).length;
+  el.textContent = checked + '/' + keys.length;
+  if (checked === keys.length && keys.length > 0) {
+    el.style.background = '#D1EFD9';
+    el.style.color = '#2C6E49';
+  } else {
+    el.style.background = '';
+    el.style.color = '';
+  }
+}
+
+function toggleItem(id) {
+  checkState[id] = !checkState[id];
+  const item = document.getElementById('item-' + id);
+  const cb = document.getElementById('cb-' + id);
+  if (checkState[id]) {
+    item.classList.add('checked');
+    cb.classList.add('checked');
+  } else {
+    item.classList.remove('checked');
+    cb.classList.remove('checked');
+  }
+  const sectionId = id.split('_').slice(0, -1).join('_');
+  updateCount(sectionId);
+  updateProgress();
+}
+
+function updateProgress() {
+  const all = Object.keys(checkState);
+  const checked = all.filter(k => checkState[k]).length;
+  const pct = all.length ? Math.round(checked / all.length * 100) : 0;
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('pct').textContent = pct + '%';
+  document.getElementById('progress-count').textContent = checked + ' / ' + all.length + ' items';
+}
+
+function toggleSection(header) {
+  const body = header.nextElementSibling;
+  const chevron = header.querySelector('.chevron');
+  const isOpen = body.classList.contains('open');
+  if (isOpen) {
+    body.classList.remove('open');
+    body.style.display = 'none';
+    chevron.classList.remove('open');
+    header.classList.remove('open');
+  } else {
+    body.classList.add('open');
+    body.style.display = 'block';
+    chevron.classList.add('open');
+    header.classList.add('open');
+  }
+}
+
+function showTab(tab) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + tab).classList.add('active');
+  event.currentTarget.classList.add('active');
+
+  // Populate filtered pages
+  if (tab === 'male') {
+    renderFilteredPage('page-male', ['mclothing', 'mtoil'], 'male');
+  } else if (tab === 'female') {
+    renderFilteredPage('page-female', ['fclothing', 'ftoil'], 'female');
+  } else if (tab === 'baby') {
+    renderFilteredPage('page-baby', ['bclothing', 'bfeeding', 'bsleep', 'bhealth', 'bgear'], 'baby');
+  }
+}
+
+function renderFilteredPage(pageId, sectionIds, owner) {
+  const page = document.getElementById(pageId);
+  if (page.dataset.rendered) return;
+  page.dataset.rendered = '1';
+
+  const colors = { male: '#2C6E49', female: '#B5572A', baby: '#7B6FA0' };
+  const emojis = { male: '👔', female: '👗', baby: '🍼' };
+
+  sectionIds.forEach(sid => {
+    const data = SECTIONS[sid];
+    const div = document.createElement('div');
+    div.innerHTML = `
+      <div class="section" data-owner="${owner}">
+        <div class="section-header open" onclick="toggleSection(this)">
+          <div class="section-header-left">
+            <div class="section-icon">${emojis[owner]}</div>
+            <div><div class="section-title">${data.label}</div></div>
+          </div>
+          <div class="section-header-right">
+            <div class="section-count" id="count2-${sid}">0/0</div>
+            <svg class="chevron open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+        <div class="section-body open" id="body2-${sid}"></div>
+      </div>`;
+    page.appendChild(div);
+
+    const body2 = document.getElementById('body2-' + sid);
+    // Mirror main list items (same state)
+    body2.innerHTML = data.items.map((item, i) => {
+      const id = sid + '_' + i;
+      const amazonBtn = item.amazon ? `<a class="amazon-btn" href="${item.amazon}" target="_blank" rel="noopener">🛒 Amazon</a>` : '';
+      const tags = (item.tags || []).map(t => `<span class="tag ${t}">${t === 'both' ? '🇫🇷🇨🇭' : t === 'france' ? '🇫🇷 France' : '🇨🇭 Swiss'}</span>`).join('');
+      const essential = item.essential ? '<span class="tag essential">⭐ Essential</span>' : '';
+      const isChecked = checkState[id];
+      return `<div class="item ${isChecked ? 'checked' : ''}" id="item2-${id}">
+        <div class="item-checkbox ${isChecked ? 'checked' : ''}" id="cb2-${id}" onclick="toggleItem2('${id}')"></div>
+        <div class="item-body">
+          <div class="item-name">${item.name}</div>
+          ${item.note ? `<div class="item-note">${item.note}</div>` : ''}
+          <div class="item-tags">${tags}${essential}</div>
+        </div>
+        ${amazonBtn}
+      </div>`;
+    }).join('');
+  });
+}
+
+function toggleItem2(id) {
+  toggleItem(id);
+  // Sync secondary view
+  const item2 = document.getElementById('item2-' + id);
+  const cb2 = document.getElementById('cb2-' + id);
+  if (item2 && cb2) {
+    if (checkState[id]) {
+      item2.classList.add('checked');
+      cb2.classList.add('checked');
+    } else {
+      item2.classList.remove('checked');
+      cb2.classList.remove('checked');
+    }
+  }
+}
+
+function resetAll() {
+  Object.keys(checkState).forEach(k => { checkState[k] = false; });
+  document.querySelectorAll('.item').forEach(el => el.classList.remove('checked'));
+  document.querySelectorAll('.item-checkbox').forEach(el => el.classList.remove('checked'));
+  Object.keys(SECTIONS).forEach(sid => updateCount(sid));
+  updateProgress();
+}
+
+// ===================== INIT =====================
+window.addEventListener('DOMContentLoaded', () => {
+  // Render main sections
+  Object.keys(SECTIONS).forEach(sid => renderSection(sid, SECTIONS[sid]));
+
+  // Render plane sections
+  Object.keys(PLANE_SECTIONS).forEach(sid => {
+    const data = PLANE_SECTIONS[sid];
+    const body = document.getElementById('body-' + sid);
+    if (!body) return;
+    body.innerHTML = data.items.map((item, i) => {
+      const id = sid + '_' + i;
+      checkState[id] = false;
+      const essential = item.essential ? '<span class="tag essential">⭐ Essential</span>' : '';
+      const amazonBtn = item.amazon ? `<a class="amazon-btn" href="${item.amazon}" target="_blank" rel="noopener">🛒 Amazon</a>` : '';
+      return `<div class="item" id="item-${id}">
+        <div class="item-checkbox" id="cb-${id}" onclick="toggleItem('${id}')"></div>
+        <div class="item-body">
+          <div class="item-name">${item.name}</div>
+          ${item.note ? `<div class="item-note">${item.note}</div>` : ''}
+          <div class="item-tags">${essential}</div>
+        </div>
+        ${amazonBtn}
+      </div>`;
+    }).join('');
+    updateCount(sid);
+  });
+
+  updateProgress();
+
+  // Open all section headers
+  document.querySelectorAll('.section-header').forEach(h => h.classList.add('open'));
+  document.querySelectorAll('.section-body').forEach(b => { b.classList.add('open'); b.style.display = 'block'; });
+  document.querySelectorAll('.chevron').forEach(c => c.classList.add('open'));
+});
+</script>
+</body>
+</html>
